@@ -560,6 +560,10 @@ html.js:not(.rm) [data-reveal], html.js:not(.rm) [data-split], html.js:not(.rm) 
 video.draw-img { background: #383d44; max-width: 960px; margin: 0 auto; }
 .draw-cap { margin: 10px 0 0; color: var(--o); font-size: 17px; }
 .draw-one { grid-template-columns: 1fr !important; }
+.brh-3d { position: relative; max-width: 1100px; margin: 0 auto; border-radius: 4px; overflow: hidden; background: #0d0f12; }
+.brh-3d iframe { display: block; width: 100%; height: clamp(420px, 70vh, 640px); border: 0; }
+.brh-3d-open { position: absolute; right: 10px; top: 10px; padding: 4px 9px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #eceef0; background: rgba(14,16,19,.82); border: 1px solid rgba(255,255,255,.2); border-radius: 3px; text-decoration: none; }
+.brh-3d-open:hover { color: #f2b705; border-color: #f2b705; }
 .brh-cut { position: relative; max-width: 485px; margin: 0 auto; background: #fff; border-radius: 4px; }
 .brh-cut img { display: block; width: 100%; height: auto; }
 .brh-tag { position: absolute; padding: 0 3px; background: #fff; color: #1e2023; font: 700 clamp(10px, 2.6vw, 13px)/1.1 var(--fb); white-space: nowrap; }

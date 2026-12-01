@@ -407,7 +407,14 @@
     return '<div class="brh-cut"><img src="assets/img/brh/coupe.png" alt="' + esc(t('brh.cutAlt')) + '" loading="lazy">' +
       BRH_TAGS.map(function (b) { return '<span class="brh-tag" style="' + b[1] + '">' + t('brh.c.' + b[0]) + '</span>'; }).join('') + '</div>';
   }
-  function drawingsFor(type, d) {
+  // Vue éclatée 3D animée (Valentin) : une pour les VHB en dessous de 1250, une pour le VHB1250 et plus
+  function brh3d(p) {
+    var n = parseInt(String(p && p.ref || '').replace(/\D+/g, ''), 10) || 0;
+    var file = n >= 1250 ? 'vhb-1250-et-plus' : 'vhb-gamme-inferieure', alt = t('brh.3dAlt');
+    return '<div class="brh-3d"><iframe src="assets/schemas-3d/' + file + '.html" title="' + esc(alt) + '" loading="lazy" sandbox="allow-scripts allow-same-origin" allow="fullscreen"></iframe>' +
+      '<a class="brh-3d-open mono" href="assets/schemas-3d/' + file + '.html" target="_blank" rel="noopener">' + t('brh.3dOpen') + ' ↗</a></div>';
+  }
+  function drawingsFor(type, d, p) {
     var L = C().guide.labels, view = function (i) { return C().guide.tabs[type].views[i]; };
     if (type === 'chenille') return [
       drawImg('schemas/chenille-dessus.png', view(0)) + (d.w ? '<p class="draw-cap mono">L × P × N = ' + num(d.w) + ' × ' + num(d.p) + (d.g || '') + ' × ' + d.l + '</p>' : ''),
@@ -415,7 +422,7 @@
     if (type === 'roadliner') return [DRAW.roadlinerBottom(d, L), drawImg('schemas/roadliner-cote.png', view(1))];
     if (type === 'bolton') return [DRAW.boltFace(d, L), drawImg('schemas/bolton-cote.png', view(1))];
     if (type === 'clipon') return [DRAW.clipTop(d, L), drawImg('schemas/clipon-cote.png', view(1))];
-    if (type === 'brh') return [brhCut()];
+    if (type === 'brh') return [brh3d(p), brhCut()];
     return [];
   }
   // Exemple des guides de mesure (Takeuchi TB260, pas 135, tuile 400) : fixe, indépendant du catalogue.
@@ -821,7 +828,7 @@
     html: function (r) {
       var p = P[r.param]; if (!p) return V['404'].html();
       var fam = FAMILY[p.type], catId = fam === 'chenille' ? 'chenilles' : fam;
-      var draws = drawingsFor(p.type, p.dims || {});
+      var draws = drawingsFor(p.type, p.dims || {}, p);
       var ms = machinesOf(p);
       var related = VT.products.filter(function (x) { return x.id !== p.id && FAMILY[x.type] === fam; }).slice(0, 4);
       var cross = [].concat(p.old || [], p.oem || []);
@@ -835,7 +842,7 @@
         (p.imgs && p.imgs.length > 1 ? '<div class="pr-thumbs" data-pv-panel="photo">' + p.imgs.map(function (f, i) {
           return '<button type="button" data-thumb="' + esc(imgSrc(f)) + '" aria-pressed="' + (i === 0) + '" aria-label="' + t('pr.photo') + ' ' + (i + 1) + '"><img src="' + esc(imgSrc(f)) + '" alt="" loading="lazy"></button>';
         }).join('') + '</div>' : '') +
-        (draws.length ? '<div class="pr-draw" data-pv-panel="draw" hidden>' + draws[0] + '</div>' : '') +
+        (draws.length ? '<div class="pr-draw" data-pv-panel="draw" hidden>' + (p.type === 'brh' ? draws[1] : draws[0]) + '</div>' : '') +
         '</div>' +
         '<div class="pr-info">' +
         '<p class="pcard-type" data-reveal="fade">' + t('ty.' + p.type) + '</p>' +
@@ -857,7 +864,7 @@
         '</div></div></div></section>' +
 
         (draws.length ? '<section class="sec sec-dark"><div class="wrap"><div class="sec-head sec-head-row"><div>' + eyebrow(t('pr.drawing')) + '<h2 class="h2" data-split>' + esc(p.desig || p.ref) + '</h2></div></div>' +
-          '<div class="draw-pair' + (draws.length === 1 || p.type === 'chenille' ? ' draw-one' : '') + '">' + draws.map(function (svg, i) { return '<figure class="sheet-fig" data-reveal><figcaption class="sheet-tag mono">' + (C().guide.tabs[guideTab] ? C().guide.tabs[guideTab].views[i] : p.type === 'brh' ? t('brh.cut') : '') + '</figcaption>' + svg + '</figure>'; }).join('') + '</div></div></section>' : '') +
+          '<div class="draw-pair' + (draws.length === 1 || p.type === 'chenille' || p.type === 'brh' ? ' draw-one' : '') + '">' + draws.map(function (svg, i) { return '<figure class="sheet-fig" data-reveal><figcaption class="sheet-tag mono">' + (C().guide.tabs[guideTab] ? C().guide.tabs[guideTab].views[i] : p.type === 'brh' ? t(i === 0 ? 'brh.3d' : 'brh.cut') : '') + '</figcaption>' + svg + '</figure>'; }).join('') + '</div></div></section>' : '') +
 
         (p.type === 'brh' ? '' : '<section class="sec"><div class="wrap pr-tables">' +
         '<div><div class="sec-head">' + eyebrow(t('pr.machines')) + '<h2 class="h3" data-split>' + t('pr.machines') + ' · ' + ms.length + '</h2></div>' +
