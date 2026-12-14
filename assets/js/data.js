@@ -143,8 +143,8 @@ VT.i18n = {
     'so.label': 'Rechercher vos produits', 'so.ph': 'Référence, modèle ou dimensions',
     'so.try': 'Essayez', 'so.all': 'Voir tous les résultats', 'so.none': 'Aucune référence ne correspond.', 'so.close': 'Fermer',
     'qs.model': 'Par modèle', 'qs.dims': 'Par dimensions', 'qs.brand': 'Marque', 'qs.modelSel': 'Modèle', 'qs.go': 'Rechercher',
-    'qs.type': 'Pièce', 'qs.width': 'Largeur', 'qs.pitch': 'Pas', 'qs.links': 'Maillons', 'qs.guide': 'Guidage', 'qs.guideAny': 'Aucun',
-    'qs.howto': "Comment prendre les cotes d'un patin ?", 'qs.notfound': 'Vous ne trouvez pas votre référence ?', 'qs.contact': 'Contactez-nous',
+    'qs.type': 'Pièce', 'qs.width': 'Largeur', 'qs.pitch': 'Pas', 'qs.links': 'Maillons', 'qs.guide': 'Guidage', 'qs.guideAny': 'Standard', 'qs.allM': 'Tous',
+    'qs.howto': "Comment prendre les cotes d'une chenille ou d'un patin ?", 'qs.notfound': 'Vous ne trouvez pas votre référence ?', 'qs.contact': 'Contactez-nous',
     'qs.chooseBrand': "Choisissez d'abord la marque", 'qs.allModels': 'Tous les modèles',
     'h.eyebrow': 'Chenilles · Pads · Surpatins',
     'h.t1': 'Chenilles et', 'h.t2': 'patins <em>caoutchouc</em>', 'h.t3': 'pour vos engins',
@@ -202,7 +202,7 @@ VT.i18n = {
     'sp.width': 'Largeur', 'sp.pitch': 'Pas', 'sp.links': 'Maillons', 'sp.guide': 'Guidage', 'sp.matter': 'Matière',
     'sp.matterV': 'Caoutchouc, armature acier', 'sp.matterP': 'Caoutchouc, âme acier vulcanisée', 'sp.matterC': 'Caoutchouc, clips acier',
     'sp.weight': 'Poids', 'sp.holes': 'Entraxes A × B × C', 'sp.L': 'Largeur L', 'sp.l': 'Longueur l (sens de marche)', 'sp.h': 'Hauteur h',
-    'sp.bolts': 'Boulons', 'sp.desig': 'Désignation', 'sp.A': 'A · fixation sur tuile', 'sp.BC': 'B / C · lumières', 'sp.DE': 'D / E · écart des rangées',
+    'sp.bolts': 'Boulons', 'sp.desig': 'Désignation', 'sp.A': 'A · fixation sur tuile', 'sp.BC': 'B / C · lumières', 'sp.DE': 'D / E · boulons d’extrémité / lumières',
     'sp.size': 'L × h × l', 'sp.W': 'W · longueur du patin', 'sp.H': 'H · hauteur', 'sp.W1H1': 'W1 × H1 · logement d’arête', 'sp.tile': 'Largeur de tuile',
     'sp.engines': 'Engins', 'sp.range': 'Gamme', 'sp.rangeV': 'À préciser par Valmat',
     's.title': 'Recherche', 's.for': 'Résultats pour', 's.machine': 'Pièces compatibles avec', 's.dims': 'Recherche par dimensions',
@@ -260,7 +260,7 @@ VT.i18n = {
     'ct.phone': 'Téléphone', 'ct.wa': 'WhatsApp', 'ct.waText': 'Écrivez-nous sur WhatsApp', 'ct.email': 'E-mail', 'ct.hours': 'Horaires', 'ct.hoursV': 'Du lundi au vendredi, de 8 h à 12 h et de 14 h à 17 h',
     'ct.address': 'Adresse', 'ct.addressV': 'Valmat · adresse à compléter', 'ct.send': 'Envoyer ma demande de renseignement',
     'ct.prefilled': 'Critères repris de votre recherche',
-    'g.measure': 'Mes cotes', 'g.measureText': 'Saisissez ce que vous avez mesuré : le schéma se met à jour. Ajoutez ensuite la pièce à votre demande.',
+    'g.topView': 'VUE DE DESSUS', 'g.measure': 'Mes cotes', 'g.measureText': 'Saisissez ce que vous avez mesuré : le schéma se met à jour. Ajoutez ensuite la pièce à votre demande.',
     'g.searchDims': 'Rechercher par dimensions', 'g.addCustom': 'Ajouter à ma demande', 'g.notfound': 'Vous ne trouvez pas ? Contactez-nous',
     'g.onMachine': 'Sur la machine', 'g.legend': 'Les lettres du tableau', 'g.designation': 'Désignation dans le tableau',
     'g.pitchTitle': "D'abord, le pas de chaîne (P)", 'g.replay': 'Rejouer',
@@ -291,7 +291,7 @@ VT.i18n = {
     'so.label': 'Search our products', 'so.ph': 'Reference, machine model or size',
     'so.try': 'Try', 'so.all': 'See all results', 'so.none': 'No matching reference.', 'so.close': 'Close',
     'qs.model': 'By model', 'qs.dims': 'By size', 'qs.brand': 'Brand', 'qs.modelSel': 'Model', 'qs.go': 'Search',
-    'qs.type': 'Part', 'qs.width': 'Width', 'qs.pitch': 'Pitch', 'qs.links': 'Links', 'qs.guide': 'Guide', 'qs.guideAny': 'None',
+    'qs.type': 'Part', 'qs.width': 'Width', 'qs.pitch': 'Pitch', 'qs.links': 'Links', 'qs.guide': 'Guide', 'qs.guideAny': 'Standard', 'qs.allM': 'All',
     'qs.howto': 'How to measure a track pad?', 'qs.notfound': "Can't find your reference?", 'qs.contact': 'Contact us',
     'qs.chooseBrand': 'Choose a brand first', 'qs.allModels': 'All models',
     'h.eyebrow': 'Tracks · Pads · Bolt-on & clip-on',
@@ -408,7 +408,7 @@ VT.i18n = {
     'ct.phone': 'Phone', 'ct.wa': 'WhatsApp', 'ct.waText': 'Message us on WhatsApp', 'ct.email': 'Email', 'ct.hours': 'Opening hours', 'ct.hoursV': 'Monday to Friday, 8 am to 12 pm and 2 pm to 5 pm',
     'ct.address': 'Address', 'ct.addressV': 'Valmat · address to be added', 'ct.send': 'Send my enquiry',
     'ct.prefilled': 'Criteria taken from your search',
-    'g.measure': 'My measurements', 'g.measureText': 'Enter what you measured: the drawing updates. Then add the part to your request.',
+    'g.topView': 'TOP VIEW', 'g.measure': 'My measurements', 'g.measureText': 'Enter what you measured: the drawing updates. Then add the part to your request.',
     'g.searchDims': 'Search by size', 'g.addCustom': 'Add to my request', 'g.notfound': "Can't find it? Contact us",
     'g.onMachine': 'On the machine', 'g.legend': 'Letters used in the table', 'g.designation': 'Designation in the table',
     'g.pitchTitle': 'First, the chain pitch (P)', 'g.replay': 'Replay',
@@ -444,12 +444,12 @@ VT.content = {
     },
     guide: {
       eyebrow: 'Identifier ma pièce',
-      title: "Comment prendre les cotes d'un patin ?",
+      title: "Comment prendre les cotes d'une chenille ou d'un patin ?",
       intro: '',
       pitch: "Le pas, c'est la distance entre les centres de deux axes de chaîne qui se suivent. Il faut le connaître pour les trois types de patins. Pour une mesure juste, mesurez sur 5 axes à la suite (4 pas), puis divisez par 4. Les pas courants sont 90, 101, 135, 140, 154, 171, 175 et 190. Si vous trouvez une valeur entre deux, prenez la plus proche et vérifiez avec la largeur de la tuile.",
       tabs: {
         chenille: {
-          label: 'Taille de chenille', short: 'Chenille',
+          label: 'Chenille', short: 'Chenille',
           lead: "La taille est souvent moulée sur le flanc : largeur × pas × nombre de maillons, suivie ou non d'une lettre de guidage.",
           views: ['VUE DE DESSUS', 'VUE DE CÔTÉ'],
           steps: [
@@ -464,9 +464,9 @@ VT.content = {
           note: "Deux chenilles de même largeur et même pas, mais avec un nombre de maillons différent, ne se montent pas sur la même machine."
         },
         roadliner: {
-          label: 'Pad Roadliner', short: 'Roadliner',
-          lead: 'Remplace la tuile. Se boulonne directement sur la chaîne.',
-          views: ['VUE DE DESSOUS, CÔTÉ CHAÎNE', 'VUE DE CÔTÉ, MONTÉE SUR LA CHAÎNE'],
+          label: 'Pad roadliner', short: 'Roadliner',
+          lead: '',
+          views: ['VUE DE DESSUS, CÔTÉ CHAÎNE', 'VUE DE CÔTÉ, MONTÉE SUR LA CHAÎNE'],
           steps: [
             'Mesurez le <b>pas P</b> de la chaîne (voir plus haut).',
             'Démontez une tuile ou regardez un maillon nu. Mesurez les entraxes des 4 trous, toujours <b>de centre de trou à centre de trou</b>.',
@@ -475,9 +475,9 @@ VT.content = {
             "<b>C</b> : l'écart entre la rangée avant et la rangée arrière, mesuré dans le sens de marche.",
             "Mesurez la <b>largeur de la tuile</b> d'origine (L) et notez le diamètre des boulons (M12, M14…)."
           ],
-          legend: [['L × l × h', 'Longueur (largeur de voie) × longueur dans le sens de marche × hauteur']],
+          legend: [],
           desig: ['Pas-A×B×C / largeur', '135-104x80x46 / 400', 'M12 × 4 · 400 × 125 × 61 · Takeuchi TB260'],
-          note: "Les 4 entraxes doivent tous être bons. À pas et largeur identiques, un perçage différent ne se monte pas. Les versions « H » ont la même base mais sont plus hautes (h)."
+          note: ''
         },
         clipon: {
           label: 'Surpatin à clipser', short: 'Clip-On',
@@ -498,10 +498,10 @@ VT.content = {
           views: ['FACE DU PATIN COLLÉE À LA TUILE', 'VUE DE CÔTÉ, MONTÉ SUR LA CHAÎNE'],
           steps: [
             'Mesurez le <b>pas P</b> et la <b>largeur de la tuile</b> acier. Ces deux cotes suffisent pour choisir la référence.',
-            'Vérifiez que les têtes des boulons de chaîne tombent dans les <b>lumières</b> du patin. B et C sont les entraxes des deux rangées de boulons, en travers. D et E sont les écarts entre ces rangées, côté droit et côté gauche.',
+            'Vérifiez que les têtes des boulons de chaîne tombent dans les <b>lumières</b> du patin. B et C sont les entraxes des deux rangées de boulons, en travers. D est l’écart des boulons de fixation aux deux extrémités du patin, E celui des lumières du milieu.',
             "Percez chaque tuile à l'<b>entraxe A</b> (ici 300), centré, pour passer les 2 vis de fixation dans les inserts taraudés."
           ],
-          legend: [['A', 'Entraxe des 2 trous de fixation du patin'], ['B / C', 'Lumières des boulons de chaîne, rangée haute / basse'], ['D / E', 'Écart entre rangées, côté droit / gauche'], ['L × h × l', "Longueur × hauteur × longueur dans le sens de marche. Ce n'est pas dans le même ordre que pour le Roadliner."]],
+          legend: [['A', 'Entraxe des 2 trous de fixation du patin'], ['B / C', 'Lumières des boulons de chaîne, rangée haute / basse'], ['D', 'Écart des boulons de fixation, aux deux extrémités'], ['E', 'Écart des lumières, au milieu du patin']],
           desig: ['BO Pas-Largeur', 'BO 135-400', 'A 300 · B 72 · C 99 · D 46 · E 46 · M12 · 390 × 36 × 106'],
           note: 'Schéma simplifié. Contrôlez toujours le profil de la tuile (mono ou triple arête) avant de commander.'
         }

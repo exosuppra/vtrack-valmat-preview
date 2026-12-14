@@ -417,12 +417,12 @@
   function drawingsFor(type, d, p) {
     var L = C().guide.labels, view = function (i) { return C().guide.tabs[type].views[i]; };
     if (type === 'chenille') return [
-      drawImg('schemas/chenille-dessus.png', view(0)) + (d.w ? '<p class="draw-cap mono">L × P × N = ' + num(d.w) + ' × ' + num(d.p) + (d.g || '') + ' × ' + d.l + '</p>' : ''),
+      drawImg('schemas/chenille-dessus.png', view(0)),
       trackAnim(view(1))];
     if (type === 'roadliner') return [DRAW.roadlinerBottom(d, L), drawImg('schemas/roadliner-cote.png', view(1))];
     if (type === 'bolton') return [DRAW.boltFace(d, L), drawImg('schemas/bolton-cote.png', view(1))];
     if (type === 'clipon') return [DRAW.clipTop(d, L), drawImg('schemas/clipon-cote.png', view(1))];
-    if (type === 'brh') return [brh3d(p), brhCut()];
+    if (type === 'brh') return [brh3d(p)];
     return [];
   }
   // Exemple des guides de mesure (Takeuchi TB260, pas 135, tuile 400) : fixe, indépendant du catalogue.
@@ -439,6 +439,23 @@
     if (!brand) return '<option value="">' + t('qs.modelSel') + '</option>';
     return '<option value="">' + t('qs.allModels') + '</option>' + VT.machines.filter(function (m) { return m.brand === brand; })
       .map(function (m) { return '<option value="' + m.id + '"' + (m.id === sel ? ' selected' : '') + '>' + m.model + ' · ' + t('e.' + m.type) + '</option>'; }).join('');
+  }
+  // Recherche par dimensions en cascade : chaque liste ne propose que les valeurs compatibles avec les choix précédents
+  var DIM_KEYS = [['w', 'qs.width'], ['p', 'qs.pitch'], ['l', 'qs.links'], ['g', 'qs.guide']];
+  function dimVal(x, k) { return k === 'w' ? widthOf(x) : k === 'g' ? (x.dims.g || '0') : x.dims[k]; }
+  function dimSame(k, a, b) { return k === 'g' ? String(a) === String(b) : near(+a, parseFloat(String(b).replace(',', '.'))); }
+  function dimFields(type, pre) {
+    pre = pre || {};
+    var keys = type === 'chenille' ? DIM_KEYS : DIM_KEYS.slice(0, 2);
+    var pool = VT.products.filter(function (x) { return x.dims && (type === 'chenille' ? x.type === 'chenille' : PAD_TYPES.indexOf(x.type) > -1); });
+    return keys.map(function (kk) {
+      var k = kk[0], vals = uniq(pool.map(function (x) { return dimVal(x, k); }).filter(function (v) { return v != null && v !== ''; }))
+        .sort(function (a, b) { return k === 'g' ? (a === '0' ? -1 : b === '0' ? 1 : a < b ? -1 : 1) : a - b; });
+      var cur = pre[k] ? vals.filter(function (v) { return dimSame(k, v, pre[k]); })[0] : undefined;
+      if (cur != null) pool = pool.filter(function (x) { return dimSame(k, dimVal(x, k), cur); });
+      return '<label class="fld fld-sel"><span>' + t(kk[1]) + '</span><select name="' + k + '" data-dim="' + k + '" aria-label="' + t(kk[1]) + '"><option value="">' + t(k === 'p' || k === 'l' ? 'qs.allM' : 'cat.any') + '</option>' +
+        vals.map(function (v) { return '<option value="' + v + '"' + (cur != null && String(cur) === String(v) ? ' selected' : '') + '>' + (k === 'g' ? (v === '0' ? t('qs.guideAny') : v) : num(v)) + '</option>'; }).join('') + '</select></label>';
+    }).join('');
   }
   function quickSearch(pre) {
     pre = pre || {};
@@ -457,11 +474,7 @@
       '<form class="qs-panel qs-dims" data-qs-panel="dims"' + (tab === 'dims' ? '' : ' hidden') + '>' +
       '<label class="sel sel-type"><span class="sr">' + t('qs.type') + '</span><select name="type" aria-label="' + t('qs.type') + '">' +
       '<option value="chenille">' + t('ty.chenille') + '</option><option value="patins"' + (isPad ? ' selected' : '') + '>' + t('ty.patins') + '</option></select></label>' +
-      '<label class="fld"><span>' + t('qs.width') + '</span><input name="w" inputmode="decimal" autocomplete="off" placeholder="400" value="' + esc(pre.w || '') + '"></label>' +
-      '<label class="fld"><span>' + t('qs.pitch') + '</span><input name="p" inputmode="decimal" autocomplete="off" placeholder="' + (isPad ? '135' : num(72.5)) + '" value="' + esc(pre.p || '') + '"></label>' +
-      '<label class="fld" data-links' + (isPad ? ' hidden' : '') + '><span>' + t('qs.links') + '</span><input name="l" inputmode="numeric" autocomplete="off" placeholder="74" value="' + esc(pre.l || '') + '"></label>' +
-      '<label class="fld" data-links' + (isPad ? ' hidden' : '') + '><span>' + t('qs.guide') + '</span><select name="g" aria-label="' + t('qs.guide') + '"><option value="0"' + (pre.g === '0' ? ' selected' : '') + '>' + t('qs.guideAny') + '</option>' +
-      uniq(VT.products.map(function (x) { return x.type === 'chenille' ? x.dims.g : ''; }).filter(Boolean)).sort().map(function (g) { return '<option' + (pre.g === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
+      '<div class="qs-dimf" data-dimf>' + dimFields(isPad ? 'patins' : 'chenille', pre) + '</div>' +
       '<button class="btn btn-o qs-go" type="submit" data-magnetic><span>' + t('qs.go') + '</span></button></form>' +
       '</div>';
   }
@@ -515,13 +528,20 @@
       var ts = $('select[name="type"]', df);
       ts.addEventListener('change', function () {
         var pad = ts.value !== 'chenille';
-        $$('[data-links]', df).forEach(function (el) { el.hidden = pad; });
-        $('input[name="p"]', df).placeholder = pad ? '135' : num(72.5);
+        $('[data-dimf]', df).innerHTML = dimFields(pad ? 'patins' : 'chenille');
+      });
+      df.addEventListener('change', function (e) {
+        var k = e.target.getAttribute && e.target.getAttribute('data-dim'); if (!k) return;
+        var cur = {}, seen = false;
+        $$('[data-dim]', df).forEach(function (sl) { var kk = sl.getAttribute('data-dim'); if (!seen) cur[kk] = sl.value; if (kk === k) seen = true; });
+        $('[data-dimf]', df).innerHTML = dimFields(ts.value === 'chenille' ? 'chenille' : 'patins', cur);
+        var nx = $('[data-dim="' + k + '"]', df).parentNode.nextElementSibling;
+        if (e.target.value && nx && nx.querySelector('select')) nx.querySelector('select').focus();
       });
       df.addEventListener('submit', function (e) {
         e.preventDefault();
         var f = new FormData(df);
-        if (!f.get('w') && !f.get('p') && !f.get('l')) { $('input[name="w"]', df).focus(); if (window.Motion) Motion.shake($('input[name="w"]', df).parentNode); return; }
+        if (!f.get('w') && !f.get('p') && !f.get('l') && !f.get('g')) { $('select[name="w"]', df).focus(); if (window.Motion) Motion.shake($('select[name="w"]', df).parentNode); return; }
         location.hash = href('search', null, { type: f.get('type'), w: f.get('w'), p: f.get('p'), l: ts.value === 'chenille' ? f.get('l') : '', g: ts.value === 'chenille' ? f.get('g') : '' });
       });
     });
@@ -664,7 +684,6 @@
         '<div class="hero-help" data-hero-fade><a class="btn btn-line btn-sm" href="' + href('identifier', 'roadliner') + '"><span>' + t('qs.howto') + '</span></a>' +
         '<p class="nf-inline">' + t('qs.notfound') + ' <a class="link-o" href="' + href('contact') + '">' + t('qs.contact') + ' <span aria-hidden="true">→</span></a></p></div>' +
         '</div>' +
-        '<div class="hero-foot wrap" data-hero-fade><span class="scroll-cue"><i aria-hidden="true"></i>' + t('h.scroll') + '</span><span class="mono hero-tag">' + t('mq').split('|')[0] + '</span></div>' +
         '<div class="tread tread-hero" aria-hidden="true"><div class="tread-strip"></div></div>' +
         '</section>' +
 
@@ -693,7 +712,7 @@
         '<p class="sec-lead" data-reveal>' + t('it.text') + '</p>' +
         '<ol class="id-steps" data-reveal="stagger"><li><b class="mono">P</b>' + t('it.s1') + '</li><li><b class="mono">A·B·C</b>' + t('it.s2') + '</li><li><b class="mono">L</b>' + t('it.s3') + '</li></ol>' +
         '<a class="btn btn-o" href="' + href('identifier', 'roadliner') + '" data-reveal data-magnetic><span>' + t('it.cta') + '</span></a></div>' +
-        '<div class="id-draw" data-scrub-draw><div class="sheet-tag mono">' + c.guide.tabs.roadliner.views[0] + ' · CT 135-400 GD</div>' + DRAW.roadlinerBottom(EXAMPLE.roadliner, c.guide.labels) + '</div>' +
+        '<div class="id-draw" data-scrub-draw><div class="sheet-tag mono">' + t('g.topView') + ' · CT 135-400 GD</div>' + DRAW.roadlinerBottom(EXAMPLE.roadliner, c.guide.labels) + '</div>' +
         '</div></section>' +
 
         commitments(false) +
@@ -837,12 +856,12 @@
         crumbs([[t('r.' + catId), href(catId)], [pname(p)]]) +
         '<div class="pr-grid">' +
         '<div class="pr-media" data-reveal="clip">' +
-        (draws.length ? '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="true" data-pv="photo">' + t('pr.photo') + '</button><button type="button" role="tab" aria-selected="false" data-pv="draw">' + t('pr.drawing') + '</button></div>' : '') +
+        (draws.length && p.type !== 'brh' ? '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="true" data-pv="photo">' + t('pr.photo') + '</button><button type="button" role="tab" aria-selected="false" data-pv="draw">' + t('pr.drawing') + '</button></div>' : '') +
         '<div class="pr-photo" data-pv-panel="photo">' + pimg(p) + (p.img ? pnc() : '') + badge(p) + '</div>' +
         (p.imgs && p.imgs.length > 1 ? '<div class="pr-thumbs" data-pv-panel="photo">' + p.imgs.map(function (f, i) {
           return '<button type="button" data-thumb="' + esc(imgSrc(f)) + '" aria-pressed="' + (i === 0) + '" aria-label="' + t('pr.photo') + ' ' + (i + 1) + '"><img src="' + esc(imgSrc(f)) + '" alt="" loading="lazy"></button>';
         }).join('') + '</div>' : '') +
-        (draws.length ? '<div class="pr-draw" data-pv-panel="draw" hidden>' + (p.type === 'brh' ? draws[1] : draws[0]) + '</div>' : '') +
+        (draws.length && p.type !== 'brh' ? '<div class="pr-draw" data-pv-panel="draw" hidden>' + draws[0] + '</div>' : '') +
         '</div>' +
         '<div class="pr-info">' +
         '<p class="pcard-type" data-reveal="fade">' + t('ty.' + p.type) + '</p>' +
@@ -931,7 +950,7 @@
       var T = parseFloat(String(q.ton).replace(',', '.'));
       res.list = VT.products.filter(function (p) { return p.type === 'brh' && p.dims && T >= p.dims.tmin && T <= p.dims.tmax; });
       res.title = t('brh.resT', { t: esc(num(T)) }); res.sub = t('brh.resS'); res.pre = { ton: q.ton };
-    } else if (q.w || q.p || q.l) {
+    } else if (q.w || q.p || q.l || q.g) {
       res.list = searchDims(q.type || 'chenille', q.w, q.p, q.l, q.g);
       res.title = t('s.dims'); res.pre = { tab: 'dims', type: q.type, w: q.w, p: q.p, l: q.l, g: q.g };
       res.sub = [q.type === 'chenille' || !q.type ? t('ty.chenille') : t('ty.patins'), q.w && (t('qs.width') + ' ' + esc(q.w)), q.p && (t('qs.pitch') + ' ' + esc(q.p)), q.l && (t('qs.links') + ' ' + esc(q.l)), q.g && (t('qs.guide') + ' ' + (q.g === '0' ? t('qs.guideAny') : esc(q.g)))].filter(Boolean).join(' · ');
@@ -971,16 +990,16 @@
     var draws = drawingsFor(tab, ex);
     var idx = GUIDE_TABS.indexOf(tab);
     return '<div class="sheet" data-sheet="' + tab + '">' +
-      '<header class="sheet-hd"><h2 class="h3">' + idx + ' · ' + tb.label + '</h2><p>' + tb.lead + '</p></header>' +
+      '<header class="sheet-hd"><h2 class="h3">0' + (idx + 1) + ' · ' + tb.label + '</h2>' + (tb.lead ? '<p>' + tb.lead + '</p>' : '') + '</header>' +
       '<div class="sheet-grid"><div class="sheet-draws">' + draws.map(function (svg, i) { return '<figure class="sheet-fig"><figcaption class="sheet-tag mono">' + tb.views[i] + '</figcaption>' + svg + '</figure>'; }).join('') + '</div>' +
       '<aside class="sheet-side"><h3 class="mini-t">' + t('g.onMachine') + '</h3><ol class="steps">' + tb.steps.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') + '</ol>' +
-      '<dl class="legend">' + tb.legend.map(function (l) { return '<div data-hl="' + l[0].split(' ')[0].split('/')[0].trim() + '"><dt class="mono">' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>' +
-      (tab === 'chenille' ? '' : '<div class="desig"><p class="desig-k">' + t('g.designation') + ' : ' + tb.desig[0] + '</p><p class="desig-v mono">' + tb.desig[1] + '</p><p class="desig-s">' + tb.desig[2] + '</p></div>') +
-      '<p class="note">' + tb.note + '</p></aside></div>' +
+      (tb.legend.length ? '<dl class="legend">' + tb.legend.map(function (l) { return '<div data-hl="' + l[0].split(' ')[0].split('/')[0].trim() + '"><dt class="mono">' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (tab === 'chenille' || tab === 'bolton' ? '' : '<div class="desig"><p class="desig-k">' + t('g.designation') + ' : ' + tb.desig[0] + '</p><p class="desig-v mono">' + tb.desig[1] + '</p><p class="desig-s">' + tb.desig[2] + '</p></div>') +
+      (tb.note ? '<p class="note">' + tb.note + '</p>' : '') + '</aside></div>' +
       '<form class="measure" data-measure="' + tab + '"><div class="measure-hd"><h3 class="mini-t">' + t('g.measure') + '</h3><p>' + t('g.measureText') + '</p></div>' +
       '<div class="measure-fields">' + GUIDE_FIELDS[tab].map(function (f) {
         var v = ex[f[0]];
-        return '<label class="mfield" data-for="' + f[1] + '"><span class="mono">' + (f[1] === 'N' ? t('qs.links') : tab === 'chenille' && f[1] === 'W' ? 'L' : f[1]) + '</span><input name="' + f[0] + '" data-key="' + f[1] + '" ' + (f[0] === 'g' ? '' : 'inputmode="decimal" ') + 'autocomplete="off" placeholder="' + num(v) + '"></label>';
+        return '<label class="mfield" data-for="' + f[1] + '"><span class="mono">' + (f[1] === 'N' ? t('qs.links') : tab === 'chenille' ? t({ W: 'qs.width', P: 'qs.pitch', G: 'qs.guide' }[f[1]]) : f[1]) + '</span><input name="' + f[0] + '" data-key="' + f[1] + '" ' + (f[0] === 'g' ? '' : 'inputmode="decimal" ') + 'autocomplete="off" placeholder="' + num(v) + '"></label>';
       }).join('') + '</div>' +
       '<div class="measure-act"><button class="btn btn-o" type="button" data-measure-add data-magnetic><span>' + t('g.addCustom') + '</span></button>' +
       '<button class="btn btn-line" type="button" data-measure-search><span>' + t('g.searchDims') + '</span></button>' +
@@ -992,12 +1011,12 @@
       return '<section class="pg-hero guide-hero"><div class="wrap">' + crumbs([[t('r.identifier')]]) +
         '<h1 class="pg-title" data-split>' + g.title + '</h1><p class="pg-lead" data-reveal>' + g.intro + '</p>' +
         '<div class="gtabs" role="tablist" data-reveal>' + GUIDE_TABS.map(function (k, i) {
-          return '<button type="button" role="tab" class="gtab" data-gtab="' + k + '" aria-selected="' + (k === tab) + '"><span class="mono">0' + i + '</span>' + g.tabs[k].label + '</button>';
+          return '<button type="button" role="tab" class="gtab" data-gtab="' + k + '" aria-selected="' + (k === tab) + '"><span class="mono">0' + (i + 1) + ' ·</span>' + g.tabs[k].label + '</button>';
         }).join('') + '<span class="gtab-ind" aria-hidden="true"></span></div>' +
         '</div><i class="pg-line" aria-hidden="true"></i></section>' +
         '<section class="sec pitch-sec" data-pitch' + (tab === 'chenille' ? ' hidden' : '') + '><div class="wrap pitch-grid">' +
-        '<div><h2 class="h3" data-split>' + t('g.pitchTitle') + '</h2><p class="sec-lead" data-reveal>' + g.pitch + '</p><button type="button" class="link-u" data-replay>' + t('g.replay') + ' ↻</button></div>' +
-        '<div class="pitch-box" data-reveal>' + DRAW.pitch() + '</div></div></section>' +
+        '<div><h2 class="h3" data-split>' + t('g.pitchTitle') + '</h2><p class="sec-lead" data-reveal>' + g.pitch + '</p></div>' +
+        '<div class="pitch-box pitch-img" data-reveal>' + drawImg('schemas/chaine-acier.png', t('g.pitchTitle')) + '</div></div></section>' +
         '<section class="sec sec-tight"><div class="wrap" data-sheet-wrap>' + sheetHTML(tab) + '</div></section>' + ctaBlock();
     },
     mount: function (root, r) {
