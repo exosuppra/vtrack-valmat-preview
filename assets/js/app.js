@@ -364,13 +364,21 @@
   function svgWrap(vb, inner, label, extra) {
     return '<svg class="draw" viewBox="' + vb + '" role="img" aria-label="' + esc(label) + '" data-draw' + (extra || '') + '>' + inner + '</svg>';
   }
+  // Cote verticale tracée par le site (absente de l'image d'origine) : flèche de centre à centre et ses deux attaches
+  function dimLine(o) {
+    var l = o.ln, x = l.x, a = l.y0, b = l.y1;
+    return '<path d="M' + l.t0 + ' ' + a + 'H' + l.t1 + 'M' + l.t0 + ' ' + b + 'H' + l.t1 + '" stroke="#ea8200" stroke-width="3" fill="none"/>' +
+      '<path d="M' + x + ' ' + (a + 20) + 'V' + (b - 20) + '" stroke="#ea8200" stroke-width="5"/>' +
+      '<path d="M' + x + ' ' + a + 'l12 27h-24zM' + x + ' ' + b + 'l12 -27h-24z" fill="#ea8200"/>';
+  }
   // Schéma coté fourni par Valmat (assets/js/schemas.js) : l'image sans ses valeurs, les cotes du produit en texte SVG
   function schemaSVG(key, d, L, label) {
     var S = window.VT_SCHEMAS && VT_SCHEMAS[key]; if (!S) return '';
     var tx = S.labels.map(function (o) {
       var inner = o.k === 'bolt' ? esc(L.holes + ' (' + (d.bolt || 'M12') + ')')
+        : o.ln && (d[o.k] == null || d[o.k] === '') ? o.p
         : o.p + ' = <tspan data-v="' + o.k + '">' + (d[o.k] == null || d[o.k] === '' ? '?' : num(d[o.k])) + '</tspan>';
-      return '<g class="dim" data-dim="' + o.k + '"><text class="' + (o.w ? 'dtw' : 'dtv') + '" x="' + o.x + '" y="' + o.y + '" font-size="' + o.s + '" text-anchor="middle" dominant-baseline="central"' +
+      return '<g class="dim" data-dim="' + o.k + '">' + (o.ln ? dimLine(o) : '') + '<text class="' + (o.w ? 'dtw' : 'dtv') + '" x="' + o.x + '" y="' + o.y + '" font-size="' + o.s + '" text-anchor="middle" dominant-baseline="central"' +
         (o.v ? ' transform="rotate(-90 ' + o.x + ' ' + o.y + ')"' : '') + '>' + inner + '</text></g>';
     }).join('');
     return svgWrap('0 0 ' + S.w + ' ' + S.h, '<image class="sch-img" href="' + S.img + '" width="' + S.w + '" height="' + S.h + '"/>' + tx, label);
@@ -572,6 +580,8 @@
   // Valeurs de « puce » d'un produit : type d'engin, type de pièce ou famille
   function chipValues(p, attr) { return attr === 'engines' ? enginesOf(p) : attr === 'type' ? [p.type] : [FAMILY[p.type]]; }
   function hasTonnage(p) { return isFinite(tonnageOf(p)[0]); }
+  // Palier « 12-18 » : la plage de la machine porteuse doit vraiment le recouvrir, pas seulement le toucher
+  function inTons(p, key) { var r = key.split('-').map(Number), tn = tonnageOf(p); return isFinite(tn[0]) && tn[1] > r[0] && tn[0] < r[1]; }
   function filterBar(list, cfg) {
     var widths = uniq(list.map(widthOf).filter(Boolean)).sort(function (a, b) { return a - b; });
     var brands = uniq([].concat.apply([], list.map(brandsOf))).sort();
@@ -581,7 +591,8 @@
     }).map(function (c) {
       return '<button type="button" class="chip" data-chip="' + c[0] + '" aria-pressed="' + (f.sub === c[0]) + '">' + c[1] + '</button>';
     }).join('');
-    var tons = [['0-2', '< 2 t'], ['2-4', '2 – 4 t'], ['4-7', '4 – 7 t'], ['7-12', '7 – 12 t'], ['12-99', '> 12 t']];
+    var tons = [['0-2', '< 2 t'], ['2-4', '2 – 4 t'], ['4-7', '4 – 7 t'], ['7-12', '7 – 12 t'], ['12-18', '12 – 18 t'], ['18-25', '18 – 25 t'],
+      ['25-35', '25 – 35 t'], ['35-50', '35 – 50 t'], ['50-80', '50 – 80 t'], ['80-999', '> 80 t']].filter(function (o) { return list.some(function (p) { return inTons(p, o[0]); }); });
     return '<div class="fbar" data-fbar data-reveal="fade">' +
       (chips ? '<div class="chips" role="group" aria-label="' + (cfg.chipsLabel || '') + '"><button type="button" class="chip" data-chip="" aria-pressed="' + (!f.sub) + '">' + t('cat.all') + '</button>' + chips + '</div>' : '') +
       '<div class="fbar-row">' +
@@ -611,7 +622,7 @@
       if (f.brand && brandsOf(p).map(function (b) { return b.toLowerCase(); }).indexOf(f.brand) < 0) return false;
       // Type d'engin + marque : il faut une même machine qui réponde aux deux
       if (f.brand && f.sub && cfg.chipAttr === 'engines' && !machinesOf(p).some(function (m) { return m.type === f.sub && m.brand.toLowerCase() === f.brand; })) return false;
-      if (f.t) { var r = f.t.split('-').map(Number), tn = tonnageOf(p); if (!isFinite(tn[0]) || tn[1] < r[0] || tn[0] > r[1]) return false; }
+      if (f.t && !inTons(p, f.t)) return false;
       if (f.stock && !p.stock) return false;
       return true;
     }
@@ -796,7 +807,7 @@
       row(t('sp.size'), j([d.L, d.h, d.l], ' × '), ok(d.L, d.h, d.l));
     } else if (p.type === 'clipon') {
       row(t('sp.pitch'), mm(d.p), ok(d.p)); row(t('sp.tile'), mm(d.L), ok(d.L)); row(t('sp.W'), mm(d.W), ok(d.W));
-      row(t('sp.H'), mm(d.H), ok(d.H)); row(t('sp.W1H1'), j([d.W1, d.H1], ' × '), ok(d.W1, d.H1)); rows.push([t('sp.matter'), t('sp.matterC')]);
+      row(t('sp.H'), mm(d.H), ok(d.H)); row(t('sp.W1H1'), j([d.W1, d.H1], ' × '), ok(d.W1, d.H1)); row(t('sp.slotE'), mm(d.E), ok(d.E)); rows.push([t('sp.matter'), t('sp.matterC')]);
     } else if (p.type === 'brh') {
       var rg = function (a, b, u) { return num(a) + ' – ' + num(b) + ' ' + u; };
       row(t('brh.carrier'), rg(d.tmin, d.tmax, 't'), ok(d.tmin, d.tmax)); row(t('brh.oil'), rg(d.qmin, d.qmax, 'l/min'), ok(d.qmin, d.qmax));
@@ -857,7 +868,7 @@
         '<div class="pr-grid">' +
         '<div class="pr-media" data-reveal="clip">' +
         (draws.length && p.type !== 'brh' ? '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="true" data-pv="photo">' + t('pr.photo') + '</button><button type="button" role="tab" aria-selected="false" data-pv="draw">' + t('pr.drawing') + '</button></div>' : '') +
-        '<div class="pr-photo" data-pv-panel="photo">' + pimg(p) + (p.img ? pnc() : '') + badge(p) + '</div>' +
+        '<div class="pr-photo" data-pv-panel="photo">' + pimg(p).replace(' loading="lazy"', ' fetchpriority="high"') + (p.img ? pnc() : '') + badge(p) + '</div>' +
         (p.imgs && p.imgs.length > 1 ? '<div class="pr-thumbs" data-pv-panel="photo">' + p.imgs.map(function (f, i) {
           return '<button type="button" data-thumb="' + esc(imgSrc(f)) + '" aria-pressed="' + (i === 0) + '" aria-label="' + t('pr.photo') + ' ' + (i + 1) + '"><img src="' + esc(imgSrc(f)) + '" alt="" loading="lazy"></button>';
         }).join('') + '</div>' : '') +

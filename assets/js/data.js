@@ -203,7 +203,7 @@ VT.i18n = {
     'sp.matterV': 'Caoutchouc, armature acier', 'sp.matterP': 'Caoutchouc, âme acier vulcanisée', 'sp.matterC': 'Caoutchouc, clips acier',
     'sp.weight': 'Poids', 'sp.holes': 'Entraxes A × B × C', 'sp.L': 'Largeur L', 'sp.l': 'Longueur l (sens de marche)', 'sp.h': 'Hauteur h',
     'sp.bolts': 'Boulons', 'sp.desig': 'Désignation', 'sp.A': 'A · fixation sur tuile', 'sp.BC': 'B / C · lumières', 'sp.DE': 'D / E · boulons d’extrémité / lumières',
-    'sp.size': 'L × h × l', 'sp.W': 'W · longueur du patin', 'sp.H': 'H · hauteur', 'sp.W1H1': 'W1 × H1 · logement d’arête', 'sp.tile': 'Largeur de tuile',
+    'sp.size': 'L × h × l', 'sp.W': 'W · longueur du patin', 'sp.H': 'H · hauteur', 'sp.W1H1': 'W1 × H1 · logement d’arête', 'sp.slotE': 'E · entraxe des lumières', 'sp.tile': 'Largeur de tuile',
     'sp.engines': 'Engins', 'sp.range': 'Gamme', 'sp.rangeV': 'À préciser par Valmat',
     's.title': 'Recherche', 's.for': 'Résultats pour', 's.machine': 'Pièces compatibles avec', 's.dims': 'Recherche par dimensions',
     's.none': 'Pas de résultat exact', 's.noneText': 'Envoyez-nous vos critères : ils sont déjà repris dans le formulaire.',
@@ -258,7 +258,7 @@ VT.i18n = {
     'ct.title': 'Contact et demande de renseignement',
     'ct.sub': "Vous ne trouvez pas votre référence ? Décrivez votre machine et ce que vous savez de la pièce. On s'occupe du reste.",
     'ct.phone': 'Téléphone', 'ct.wa': 'WhatsApp', 'ct.waText': 'Écrivez-nous sur WhatsApp', 'ct.email': 'E-mail', 'ct.hours': 'Horaires', 'ct.hoursV': 'Du lundi au vendredi, de 8 h à 12 h et de 14 h à 17 h',
-    'ct.address': 'Adresse', 'ct.addressV': 'Valmat · adresse à compléter', 'ct.send': 'Envoyer ma demande de renseignement',
+    'ct.address': 'Adresse', 'ct.addressV': '5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH', 'ct.send': 'Envoyer ma demande de renseignement',
     'ct.prefilled': 'Critères repris de votre recherche',
     'g.topView': 'VUE DE DESSUS', 'g.measure': 'Mes cotes', 'g.measureText': 'Saisissez ce que vous avez mesuré : le schéma se met à jour. Ajoutez ensuite la pièce à votre demande.',
     'g.searchDims': 'Rechercher par dimensions', 'g.addCustom': 'Ajouter à ma demande', 'g.notfound': 'Vous ne trouvez pas ? Contactez-nous',
@@ -351,7 +351,7 @@ VT.i18n = {
     'sp.matterV': 'Rubber, steel cords', 'sp.matterP': 'Rubber, vulcanised steel core', 'sp.matterC': 'Rubber, steel clips',
     'sp.weight': 'Weight', 'sp.holes': 'Hole spacing A × B × C', 'sp.L': 'Width L', 'sp.l': 'Length l (travel direction)', 'sp.h': 'Height h',
     'sp.bolts': 'Bolts', 'sp.desig': 'Designation', 'sp.A': 'A · fixing to shoe', 'sp.BC': 'B / C · bolt-head slots', 'sp.DE': 'D / E · row spacing',
-    'sp.size': 'L × h × l', 'sp.W': 'W · pad length', 'sp.H': 'H · height', 'sp.W1H1': 'W1 × H1 · grouser slot', 'sp.tile': 'Shoe width',
+    'sp.size': 'L × h × l', 'sp.W': 'W · pad length', 'sp.H': 'H · height', 'sp.W1H1': 'W1 × H1 · grouser slot', 'sp.slotE': 'E · slot spacing', 'sp.tile': 'Shoe width',
     'sp.engines': 'Machines', 'sp.range': 'Range', 'sp.rangeV': 'To be specified by Valmat',
     's.title': 'Search', 's.for': 'Results for', 's.machine': 'Parts that fit', 's.dims': 'Search by size',
     's.none': 'No exact match', 's.noneText': 'Send us your criteria: they are already in the form.',
@@ -406,7 +406,7 @@ VT.i18n = {
     'ct.title': 'Contact and enquiries',
     'ct.sub': "Can't find your reference? Describe your machine and what you know about the part. We handle the rest.",
     'ct.phone': 'Phone', 'ct.wa': 'WhatsApp', 'ct.waText': 'Message us on WhatsApp', 'ct.email': 'Email', 'ct.hours': 'Opening hours', 'ct.hoursV': 'Monday to Friday, 8 am to 12 pm and 2 pm to 5 pm',
-    'ct.address': 'Address', 'ct.addressV': 'Valmat · address to be added', 'ct.send': 'Send my enquiry',
+    'ct.address': 'Address', 'ct.addressV': '5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH, France', 'ct.send': 'Send my enquiry',
     'ct.prefilled': 'Criteria taken from your search',
     'g.topView': 'TOP VIEW', 'g.measure': 'My measurements', 'g.measureText': 'Enter what you measured: the drawing updates. Then add the part to your request.',
     'g.searchDims': 'Search by size', 'g.addCustom': 'Add to my request', 'g.notfound': "Can't find it? Contact us",
@@ -488,9 +488,9 @@ VT.content = {
             "Mesurez l'<b>arête</b> de la tuile : sa largeur (comparée à W1) et sa hauteur (comparée à H1). Elle doit rentrer dans le logement du patin sans jeu ni forçage.",
             "Vérifiez l'épaisseur et le bord de la tuile, là où les clips viennent s'accrocher."
           ],
-          legend: [['L', 'Longueur du patin, égale à la largeur de la tuile'], ['W', 'Largeur du patin dans le sens de marche'], ['H', 'Hauteur totale du caoutchouc'], ['W1 / H1', "Largeur et hauteur du logement où vient l'arête de la tuile"]],
+          legend: [['L', 'Longueur du patin, égale à la largeur de la tuile'], ['W', 'Largeur du patin dans le sens de marche'], ['H', 'Hauteur totale du caoutchouc'], ['W1 / H1', "Largeur et hauteur du logement où vient l'arête de la tuile"], ['E', 'Entraxe des lumières, de centre à centre']],
           desig: ['CO Pas-Largeur', 'CO 135-400', 'W 110 · H 60 · W1 31 · H1 21 · 3,66 kg · Takeuchi TB260'],
-          note: 'Ce schéma montre le principe. La forme des clips change selon la référence : comparez avec votre patin actuel.'
+          note: ''
         },
         bolton: {
           label: 'Surpatin à boulonner', short: 'Bolt-On',
@@ -531,25 +531,25 @@ VT.content = {
       ['Puis-je obtenir un devis ou une facture pro forma ?', 'Oui, il suffit d\'en faire la demande via la rubrique « Demande de devis ».', 'Commande, paiement, livraison'],
       ['Vendez-vous aux particuliers ?', 'Oui, nous vendons aux professionnels comme aux particuliers.', 'Commande, paiement, livraison'],
       ['Quelle est la garantie ?', 'Tous les matériels vendus sur ce site sont garantis 1 an pièces. La main-d\'œuvre n\'est pas couverte.', 'Garantie et SAV'],
-      ['Que faire si la pièce présente un défaut ?', 'Prenez des photos du défaut ou filmez une courte vidéo explicative. Envoyez-les par mail à {email}.', 'Garantie et SAV'],
+      ['Que faire si la pièce présente un défaut ?', 'Prenez des photos du défaut ou filmez une courte vidéo explicative. Envoyez-les par mail à {email}', 'Garantie et SAV'],
       ['Puis-je retourner une pièce ?', 'Une pièce n\'est reprise que si elle présente un défaut.', 'Garantie et SAV'],
-      ['Avez-vous des pièces d\'usure et des consommables ?', 'Oui, nous avons en stock des pointes, des burins, des dents de tarière et des vrilles.', 'Garantie et SAV']
+      ['Avez-vous des pièces d\'usure et des consommables ?', 'Oui, nous avons en stock des pointes, des burins, des dents de tarière, des vrilles...', 'Garantie et SAV']
     ],
     about: {
       title: 'Valmat, chenilles et patins pour engins de chantier',
       lead: "Valmat commercialise ses marques pour les engins de chantier : V-Track pour les chenilles caoutchouc, les pads Roadliner et les surpatins, et une nouvelle marque à venir pour les autres produits.",
       blocks: [
         ['Qui', "Valmat est la société qui commercialise la marque V-Track, et bientôt une seconde marque, en cours de création."],
-        ['Où', 'Valmat · ville et région à compléter. Expédition dans toute la France.'],
+        ['Où', '5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH. Expédition dans toute la France.'],
         ['Spécialité', "Les pièces d'usure des trains de chenilles : chenilles caoutchouc, pads Roadliner, surpatins à clipser et à boulonner. Et un conseil technique pour trouver la bonne référence du premier coup."]
       ],
       values: [['Bonne référence', 'Un catalogue tenu à jour, avec les compatibilités machine et les références croisées.'], ['Réponse rapide', 'Un devis sous 48 h ouvrées, en français ou en anglais.'], ['Stock réel', 'Les pièces disponibles sont signalées et partent sous 48 h.']]
     },
     legal: [
-      ['Mentions légales', "Éditeur : Valmat (raison sociale, adresse, SIRET et directeur de la publication à compléter). Hébergeur : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
-      ['Confidentialité', "Les informations envoyées par les formulaires servent uniquement à traiter votre demande de devis ou de renseignement. Durée de conservation et droits d'accès, de rectification et de suppression : à préciser par Valmat."],
+      ['Mentions légales', "Éditeur : Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH (raison sociale, SIRET et directeur de la publication à compléter). Hébergeur : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
+      ['Confidentialité', "Les informations envoyées par les formulaires servent uniquement à traiter votre demande de devis ou de renseignement. Responsable du traitement : Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH. Durée de conservation et droits d'accès, de rectification et de suppression : à préciser par Valmat."],
       ['Cookies', "La mesure d'audience n'est activée qu'avec votre accord, donné dans le bandeau cookies. Vous pouvez changer d'avis à tout moment."],
-      ['Conditions générales de vente', "Le client est responsable des références et dimensions qu'il commande. Valmat ne peut être tenu responsable d'une erreur de référence ou de dimension de sa part. Texte complet à faire valider par un juriste."]
+      ['Conditions générales de vente', "Vendeur : Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH. Le client est responsable des références et dimensions qu'il commande. Valmat ne peut être tenu responsable d'une erreur de référence ou de dimension de sa part. Texte complet à faire valider par un juriste."]
     ]
   },
   en: {
@@ -608,9 +608,9 @@ VT.content = {
             'Measure the shoe <b>grouser</b>: its width (vs W1) and height (vs H1). It must sit in the pad slot without play or forcing.',
             'Check the thickness and edge of the shoe, where the clips hook on.'
           ],
-          legend: [['L', 'Pad length, equal to the shoe width'], ['W', 'Pad width in travel direction'], ['H', 'Total rubber height'], ['W1 / H1', 'Width and height of the grouser slot']],
+          legend: [['L', 'Pad length, equal to the shoe width'], ['W', 'Pad width in travel direction'], ['H', 'Total rubber height'], ['W1 / H1', 'Width and height of the grouser slot'], ['E', 'Spacing between slots, centre to centre']],
           desig: ['CO Pitch-Width', 'CO 135-400', 'W 110 · H 60 · W1 31 · H1 21 · 3.66 kg · Takeuchi TB260'],
-          note: "This drawing shows the principle. Clip shape varies by reference: compare with your current pad."
+          note: ''
         },
         bolton: {
           label: 'Bolt-on pad', short: 'Bolt-On',
@@ -651,25 +651,25 @@ VT.content = {
       ['Can I get a quote or a pro forma invoice?', 'Yes, just ask for it through the “Quote request” section.', 'Ordering, payment, delivery'],
       ['Do you sell to individuals?', 'Yes, we sell to professionals and individuals alike.', 'Ordering, payment, delivery'],
       ['What is the warranty?', 'All equipment sold on this site comes with a 1-year parts warranty. Labour is not covered.', 'Warranty and after-sales'],
-      ['What if the part is faulty?', 'Take photos of the fault or film a short video explaining it. Email them to {email}.', 'Warranty and after-sales'],
+      ['What if the part is faulty?', 'Take photos of the fault or film a short video explaining it. Email them to {email}', 'Warranty and after-sales'],
       ['Can I return a part?', 'A part is only taken back if it is faulty.', 'Warranty and after-sales'],
-      ['Do you have wear parts and consumables?', 'Yes, we stock points, chisels, auger teeth and flights.', 'Warranty and after-sales']
+      ['Do you have wear parts and consumables?', 'Yes, we stock points, chisels, auger teeth, flights...', 'Warranty and after-sales']
     ],
     about: {
       title: 'Valmat, tracks and pads for construction machines',
       lead: 'Valmat sells its own brands for construction machines: V-Track for rubber tracks, Roadliner pads and bolt-on or clip-on pads, and a new brand coming soon for other products.',
       blocks: [
         ['Who', 'Valmat is the company behind the V-Track brand, with a second brand currently being created.'],
-        ['Where', 'Valmat · city and region to be added. Shipping across France.'],
+        ['Where', '5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH, France. Shipping across France.'],
         ['Speciality', 'Undercarriage wear parts: rubber tracks, Roadliner pads, clip-on and bolt-on pads. And technical advice to find the right reference first time.']
       ],
       values: [['Right reference', 'An up-to-date catalogue with machine compatibility and cross references.'], ['Fast reply', 'A quote within 2 business days, in French or English.'], ['Real stock', 'Available parts are flagged and ship within 48 h.']]
     },
     legal: [
-      ['Legal notice', 'Publisher: Valmat (company name, address, registration number and publication director to be added). Host: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.'],
-      ['Privacy', 'Information sent through the forms is only used to handle your quote request or enquiry. Retention period and your rights of access, correction and deletion: to be specified by Valmat.'],
+      ['Legal notice', 'Publisher: Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH, France (company name, registration number and publication director to be added). Host: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.'],
+      ['Privacy', 'Information sent through the forms is only used to handle your quote request or enquiry. Data controller: Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH, France. Retention period and your rights of access, correction and deletion: to be specified by Valmat.'],
       ['Cookies', 'Audience measurement is only enabled with your consent, given in the cookie banner. You can change your mind at any time.'],
-      ['Terms of sale', 'The customer is responsible for the references and sizes ordered. Valmat cannot be held liable for a reference or size error on their part. Full text to be validated by a lawyer.']
+      ['Terms of sale', 'Seller: Valmat, 5 impasse Louis Vicat, 31830 PLAISANCE-DU-TOUCH, France. The customer is responsible for the references and sizes ordered. Valmat cannot be held liable for a reference or size error on their part. Full text to be validated by a lawyer.']
     ]
   }
 };
